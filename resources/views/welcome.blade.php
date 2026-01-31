@@ -11,11 +11,7 @@
         <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet" />
 
         <!-- Styles -->
-        @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-            @vite(['resources/css/app.css', 'resources/js/app.js'])
-        @else
-            <script src="https://cdn.tailwindcss.com"></script>
-        @endif
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white min-h-screen">
         <!-- Header -->
@@ -123,7 +119,7 @@
                 @foreach($featuredProjects as $project)
                 <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:shadow-lg transition-shadow">
                     <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">{{ $project['name'] }}</h3>
-                    <p class="text-gray-600 dark:text-gray-400 mb-4" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">{{ $project['description'] }}</p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">{{ $project['description'] }}</p>
                     
                     <div class="flex flex-wrap gap-2 mb-4">
                         @foreach($project['tags'] as $tag)
